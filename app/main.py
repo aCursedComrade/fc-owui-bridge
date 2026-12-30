@@ -63,7 +63,11 @@ def create_app(config: Config | None = None) -> FastAPI:
             },
         )
 
+    # OpenWebUI sends PUT /process on current releases (some versions used
+    # POST); accept both on the same handler. Spec 2.1 noted the contract has
+    # changed between releases.
     @app.post("/process")
+    @app.put("/process")
     async def process(request: Request):
         started = time.monotonic()
         file_id = ""

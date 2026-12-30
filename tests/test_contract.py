@@ -147,6 +147,28 @@ class TestResponses:
         assert client.fake.calls[0][0] == "page export.html"
 
 
+class TestHttpMethods:
+    def test_put_process_is_accepted(self, client):
+        # Current OpenWebUI releases send PUT /process (405 if only POST is
+        # registered).
+        client.fake.response = {"markdown": "put works"}
+        response = client.put(
+            "/process",
+            headers=auth(),
+            files={"file": ("fid5_doc.docx", b"docx-bytes", "application/octet-stream")},
+        )
+        assert response.status_code == 200
+        assert response.json()["page_content"] == "put works"
+
+    def test_put_without_auth_is_401(self, client):
+        response = client.put(
+            "/process",
+            files={"file": ("fid5_doc.docx", b"x", "application/octet-stream")},
+        )
+        assert response.status_code == 401
+        assert client.fake.calls == []
+
+
 class TestHealth:
     def test_health_shape(self, client):
         response = client.get("/health")
