@@ -87,8 +87,7 @@ uvicorn app.main:app --reload   # reads .env via your shell: set -a; source .env
 git tag v0.1.1 && git push origin v0.1.1
 ```
 
-The published image is available at (repo must be accessed while signed in
-for private repos):
+The published image is public and pullable without authentication:
 
 ```sh
 podman pull ghcr.io/aCursedComrade/fc-owui-bridge:latest
