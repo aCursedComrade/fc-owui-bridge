@@ -1,0 +1,9 @@
+.env
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+tests
+firecrawl-owui-adapter-spec.md
+README.md
+docker-compose.yml
