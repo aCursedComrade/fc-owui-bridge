@@ -1,5 +1,7 @@
 # fc-owui-bridge
 
+[![CI](https://github.com/aCursedComrade/fc-owui-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/aCursedComrade/fc-owui-bridge/actions/workflows/ci.yml)
+
 Lightweight FastAPI adapter that lets an OpenWebUI instance use the **External
 Document Extraction Engine** backed by [Firecrawl /v2/parse](https://docs.firecrawl.dev/api-reference/endpoint/parse)
 instead of the built-in loaders. PDFs come back page-split so RAG chunks never
@@ -73,6 +75,28 @@ pip install -r requirements-dev.txt
 pytest
 uvicorn app.main:app --reload   # reads .env via your shell: set -a; source .env; set +a
 ```
+
+## CI and container packages
+
+- **CI** (`.github/workflows/ci.yml`) runs the pytest suite and verifies the
+  image builds on every push to `main` and every PR.
+- **Releases** (`.github/workflows/release.yml`) publish the container to
+  GitHub Container Registry on version tags:
+
+```sh
+git tag v0.1.1 && git push origin v0.1.1
+```
+
+The published image is available at (repo must be accessed while signed in
+for private repos):
+
+```sh
+podman pull ghcr.io/aCursedComrade/fc-owui-bridge:latest
+podman pull ghcr.io/aCursedComrade/fc-owui-bridge:0.1.1
+```
+
+Tags produced per release: full semver (`0.1.1`), major.minor (`0.1`), and
+`latest`.
 
 ## Runbook
 
